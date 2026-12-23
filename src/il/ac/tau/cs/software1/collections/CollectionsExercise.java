@@ -3,6 +3,7 @@ package il.ac.tau.cs.software1.collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.HashMap;
 
 public class CollectionsExercise {
 
@@ -11,8 +12,37 @@ public class CollectionsExercise {
 	 * @post: the given list and the maps in it are not changed
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
-		// TODO: implement
-		return null;
+		Map<Character, Integer> result = new HashMap<>(); 
+		Map<Character, Map<String,Integer>> helper = new HashMap<>(); 
+
+		for (Map<Character, Set<String>> map : mapsList) {
+			for (Character c : map.keySet()){
+				if (helper.containsKey(c) == false){
+					helper.put(c,new HashMap<>()); 
+				}
+				Map<String, Integer> counter = helper.get(c);
+				for (String s : map.get(c)){
+					if (counter.containsKey(s) == false){
+						counter.put(s,0);
+					}
+					int count = counter.get(s) ; 
+					counter.put(s,count +1 );
+				}
+			}
+		}
+		for (Character c : helper.keySet()) {
+			int max = 0;
+			Map<String, Integer> counter = helper.get(c);
+			for (int i : counter.values()){
+				if (i>max){
+					max = i ;
+				}
+			}
+			result.put(c,max); 
+
+		}
+
+		return result;
 	}
 
 	/*
